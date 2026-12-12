@@ -1,0 +1,32 @@
+package grouped
+
+func Params(a int, b int) {} // want `a, b share one written type; write it after each name: a int, b int`
+
+func Results() (x error, y error) { return nil, nil } // want `x, y share one written type`
+
+func TypeParams[V any, R any](v V) R { var r R; return r } // want `V, R share one written type; write it after each name: V any, R any`
+
+func Mixed[K comparable, V any, R any](k K, v V) R { var r R; return r } // want `V, R share one written type`
+
+func Three(a string, b string, c string, n int) {} // want `a, b, c share one written type; write it after each name: a string, b string, c string`
+
+func Commented(a int /* first */, b int) {} // want `a, b share one written type`
+
+func Constraint[A interface{ ~int | ~string }, B interface{ ~int | ~string }]() {} // want `A, B share one written type`
+
+type Pair[A any, B any] struct { // want `A, B share one written type`
+	First  A
+	Second B
+}
+
+type Handler func(a int, b int) // want `a, b share one written type`
+
+type Shape interface {
+	Scale(x float64, y float64) // want `x, y share one written type`
+}
+
+type T struct{}
+
+func (T) Method(a int, b int) {} // want `a, b share one written type`
+
+var literal = func(a int, b int) {} // want `a, b share one written type`
